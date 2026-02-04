@@ -1,0 +1,500 @@
+.chef-page {
+    padding: 2rem;
+    background: linear-gradient(135deg, #FDFFFC 0%, #F5F9FF 100%);
+    position: relative;
+    min-height: 100vh;
+}
+
+.order-ohone{
+    cursor: pointer;
+}
+.chef-page::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 300px;
+    background: linear-gradient(135deg, #f64266 0%, #efc284 100%);
+    clip-path: ellipse(100% 60% at 50% 0%);
+    z-index: 0;
+}
+
+.chef-page > * {
+    position: relative;
+    z-index: 1;
+}
+
+.chef-page-header {
+    margin-bottom: 2rem;
+}
+
+.chef-page-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.title-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: white;
+}
+
+.chef-icon {
+    font-size: 3rem;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.title-container h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin: 0;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.title-container p {
+    margin: 0;
+    opacity: 0.9;
+    font-size: 1.1rem;
+}
+
+.orders-count {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    padding: 1rem 1.5rem;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.count-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.orders-count span:last-child {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.status-filter {
+    display: flex;
+    gap: 1rem;
+    background: white;
+    padding: 0.5rem;
+    border-radius: 50px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    width: fit-content;
+}
+
+.filter-btn {
+    padding: 0.7rem 1.5rem;
+    border: none;
+    background: transparent;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #666;
+}
+
+.filter-btn.active {
+    background: linear-gradient(135deg, #E21A43 0%, #FF4D6D 100%);
+    color: white;
+    box-shadow: 0 4px 10px rgba(226, 26, 67, 0.3);
+}
+
+.filter-btn:hover:not(.active) {
+    background: rgba(226, 26, 67, 0.1);
+    color: #E21A43;
+}
+
+/* Main Content */
+.chef-page-container {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.chef-page-content {
+    padding: 2rem;
+}
+
+
+.no-orders {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    color: #666;
+}
+
+.no-orders-icon {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 5rem;
+    margin-bottom: 1rem;
+    color: #E21A43;
+    opacity: 0.7;
+}
+
+.no-orders h3 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    color: #333;
+}
+
+.no-orders p {
+    font-size: 1.1rem;
+    max-width: 400px;
+    margin: 0 auto;
+}
+.orders-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+    align-items: flex-start;
+    gap: 1.5rem;
+}
+
+/* Order Card */
+.order-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(226, 26, 67, 0.1);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.order-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(226, 26, 67, 0.15);
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 1.5rem 1rem;
+    border-bottom: 1px solid rgba(226, 26, 67, 0.1);
+}
+
+.order-customer {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.customer-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #E21A43 0%, #FF4D6D 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.customer-icon {
+    color: white;
+    font-size: 1.2rem;
+}
+
+.order-customer h3 {
+    margin: 0 0 0.3rem;
+    font-size: 1.2rem;
+}
+
+.order-id {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* Status Badges */
+.status-badge {
+    padding: 0.4rem 0.8rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-pending {
+    background: rgba(255, 193, 7, 0.2);
+    color: #ff9800;
+    border: 1px solid rgba(255, 193, 7, 0.3);
+}
+
+.status-completed {
+    background: rgba(76, 175, 80, 0.2);
+    color: #4caf50;
+    border: 1px solid rgba(76, 175, 80, 0.3);
+}
+
+.status-delivered {
+    background: rgba(0, 150, 136, 0.2);
+    color: #009688;
+    border: 1px solid rgba(0, 150, 136, 0.3);
+}
+
+/* Order Details */
+.order-details {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid rgba(226, 26, 67, 0.1);
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 0.7rem;
+}
+
+.detail-item:last-child {
+    margin-bottom: 0;
+}
+
+.detail-icon {
+    color: #E21A43;
+    font-size: 0.9rem;
+}
+
+.address-text {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* Order Products */
+.order-products {
+    padding: 1rem 1.5rem;
+}
+
+.order-products h4 {
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+    color: #333;
+}
+
+.chef-product-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.chef-product-card {
+    display: flex;
+    gap: 1rem;
+    padding: 0.8rem;
+    background: #f9f9f9;
+    border-radius: 10px;
+    border: 1px solid rgba(226, 26, 67, 0.1);
+}
+
+.chef-product-image-container {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.chef-product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-info {
+    flex-grow: 1;
+}
+
+.chef-info-panel{
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.logout-button{
+    margin-top: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: none;
+    background: #E21A43;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #f7f6f6;
+    border: 1px solid rgba(226, 26, 67, 0.1);
+}
+
+.product-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.3rem;
+}
+
+.chef-product-quantity {
+    font-weight: 700;
+    color: #E21A43;
+}
+
+.chef-product-name {
+    font-weight: 600;
+    color: #333;
+}
+
+.product-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.chef-product-description {
+    font-size: 0.8rem;
+    color: #666;
+    line-height: 1.3;
+}
+
+.product-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.chef-product-price {
+    font-weight: 600;
+    color: #E21A43;
+}
+
+.chef-product-weight {
+    color: #666;
+}
+
+/* Order Actions */
+.order-actions {
+    padding: 1rem 1.5rem 1.5rem;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.action-btn {
+    padding: 0.7rem 1.5rem;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.update-btn {
+    background: linear-gradient(135deg, #E21A43 0%, #FF4D6D 100%);
+    color: white;
+    box-shadow: 0 4px 10px rgba(226, 26, 67, 0.3);
+}
+
+.update-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(226, 26, 67, 0.4);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .chef-page {
+        padding: 1rem;
+    }
+    
+    .chef-page-title {
+        flex-direction: column;
+        gap: 1.5rem;
+        align-items: flex-start;
+    }
+    
+    .orders-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .order-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    
+    .status-filter {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .chef-page-content {
+        padding: 1rem;
+    }
+    
+    .title-container h1 {
+        font-size: 2rem;
+    }
+    
+    .orders-count {
+        padding: 0.8rem 1.2rem;
+    }
+    
+    .count-number {
+        font-size: 2rem;
+    }
+    
+    .filter-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.order-card {
+    animation: fadeIn 0.5s ease forwards;
+}
+
+.order-card:nth-child(2n) {
+    animation-delay: 0.1s;
+}
+
+.order-card:nth-child(3n) {
+    animation-delay: 0.2s;
+}
+
+.chef-product-card {
+    transition: all 0.2s ease;
+}
+
+.chef-product-card:hover {
+    background: #f0f0f0;
+    transform: translateX(5px);
+}
